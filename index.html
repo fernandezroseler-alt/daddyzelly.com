@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fug ya</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+.container{
+    width:100%;
+    max-width:600px;
+    text-align:center;
+    background:rgba(255,255,255,.2);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:25px;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:20px;
+    margin-bottom:35px;
+}
+
+.buttons{
+    position:relative;
+    width:100%;
+    height:180px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:20px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+#yesBtn{
+    background:#4CAF50;
+    color:white;
+    position:absolute;
+    left:35%;
+    top:60px;
+}
+
+#yesBtn:hover{
+    transform:scale(1.08);
+}
+
+#noBtn{
+    background:#f44336;
+    color:white;
+    position:absolute;
+    left:60%;
+    top:60px;
+}
+
+#result{
+    margin-top:30px;
+    font-size:28px;
+    display:none;
+    animation:fade .8s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.heart{
+    position:absolute;
+    color:#ff1744;
+    font-size:24px;
+    animation:float 5s linear forwards;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-600px);
+        opacity:0;
+    }
+}
+
+.image-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    margin:30px 0;
+    flex-wrap:wrap;
+}
+
+.image-box{
+    width:180px;
+    text-align:center;
+}
+
+.image-box img{
+    width:100%;
+    max-width:180px;
+    aspect-ratio:1/1;
+    border-radius:20px;
+    border:5px solid white;
+    object-fit:cover;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+
+.image-box img:hover{
+    transform:scale(1.05);
+}
+
+.image-box h3{
+    margin-top:10px;
+    color:white;
+}
+
+.heart-middle{
+    font-size:55px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+@media (max-width:600px){
+
+    h1{
+        font-size:28px;
+    }
+
+    p{
+        font-size:17px;
+    }
+
+    .image-container{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .heart-middle{
+        font-size:40px;
+    }
+
+    .image-box{
+        width:70%;
+    }
+
+    .buttons{
+        height:150px;
+    }
+
+    button{
+        font-size:18px;
+        padding:12px 25px;
+    }
+
+    #yesBtn{
+        left:20%;
+        top:40px;
+    }
+
+    #noBtn{
+        left:55%;
+        top:40px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>❤️ I Have Something To Tell You ❤️</h1>
+    
+    <div class="image-container">
+
+        <div class="image-box">
+            <img src="image/cat1.jpeg" alt="Your Photo">
+            <h3>Me ❤️</h3>
+        </div>
+
+        <div class="heart-middle">💖</div>
+
+    </div>
+    <p>
+        Ever since nga nakilala ko kaw nd kanagid madula sa isip ko
+        eme eme ko lng na<br>
+        <strong>BTW will you be my baby?💖</strong>
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😅</button>
+    </div>
+
+    <div id="result">
+        🎉 YAY!! ❤️<br><br>
+        WALA NAGID BAWIAN JEM HAHA🥰💖
+    </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const result = document.getElementById("result");
+
+
+function moveButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+
+document.addEventListener("mousemove", function(e){
+
+    const rect = noBtn.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width/2;
+    const centerY = rect.top + rect.height/2;
+
+    const distance = Math.hypot(
+        e.clientX - centerX,
+        e.clientY - centerY
+    );
+
+    if(distance < 100){
+        moveButton();
+    }
+
+});
+
+
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+
+yesBtn.addEventListener("click", function(){
+
+    document.querySelector(".container").innerHTML = `
+        <h1>❤️ Thank You ❤️</h1>
+
+        <p>
+            You just made me the happiest person alive! 🥰
+        </p>
+
+        <div class="image-container">
+
+            <div class="image-box">
+                <img src="image/cat3.jpeg" alt="Memory 1">
+            </div>
+
+        </div>
+
+        <h2 style="margin-top:30px;">
+            🌹 I promise to cherish every moment with you. ❤️
+        </h2>
+    `;
+
+    createHearts();
+
+});
+function createHearts(){
+
+    setInterval(()=>{
+
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+
+        heart.style.left=Math.random()*window.innerWidth+"px";
+        heart.style.top=window.innerHeight+"px";
+        heart.style.fontSize=(20+Math.random()*30)+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },5000);
+
+    },250);
+
+}
+</script>
+
+</body>
+</html>
